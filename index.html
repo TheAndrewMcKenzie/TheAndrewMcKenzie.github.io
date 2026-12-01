@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf8">
+  <meta name="description" content="Andrew McKenzie — actuary making risk and uncertainty easier to understand.">
+  <title>Andrew McKenzie — Actuary</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101310;
+      --surface: #171b17;
+      --surface-2: #1d231d;
+      --line: #2a312b;
+      --text: #edf0e8;
+      --muted: #9aa398;
+      --accent: #e87532;
+      --accent-dark: #28351b;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    .grain { position: fixed; inset: 0; pointer-events: none; opacity: .12; z-index: 10; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"); }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(255,255,255,.065); background: rgba(16,19,16,.88); backdrop-filter: blur(18px); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 650; letter-spacing: -.035em; }
+    .brand-mark { display: grid; place-items: center; height: 29px; width: 29px; border-radius: 9px; background: var(--accent); color: #10140b; font: 700 12px var(--mono); }
+    .brand span:last-child { font-size: 15px; }
+    .nav-links { display: flex; align-items: center; gap: 7px; list-style: none; padding: 0; margin: 0; }
+    .nav-link, .project-trigger { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 14px; color: #b4bcb1; font-size: 13px; transition: color .2s, background .2s; }
+    .nav-link:hover, .project-trigger:hover, .nav-link.active { color: var(--text); }
+    .nav-link.active::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .project-menu { position: relative; }
+    .project-trigger { border: 0; background: transparent; cursor: pointer; border-radius: 7px; }
+    .chevron { width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .18s; }
+    .project-menu.open .chevron { transform: rotate(225deg) translate(-1px,-1px); }
+    .dropdown { position: absolute; top: calc(100% + 12px); right: -34px; width: 282px; padding: 8px; border: 1px solid #303831; border-radius: 12px; background: #191e19; box-shadow: 0 20px 55px #0008; opacity: 0; visibility: hidden; transform: translateY(-5px); transition: .18s ease; }
+    .project-menu:hover .dropdown, .project-menu:focus-within .dropdown, .project-menu.open .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-label { padding: 10px 11px 7px; color: #778175; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    .dropdown a { display: flex; align-items: center; justify-content: space-between; padding: 11px; border-radius: 7px; font-size: 12px; color: #dce2d9; }
+    .dropdown a:hover { background: #242c23; color: var(--accent); }
+    .drop-meta { color: #788275; font: 10px var(--mono); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .availability { display: flex; align-items: center; gap: 8px; color: #aab3a7; font: 10px var(--mono); }
+    .availability i { height: 7px; width: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px #e8753288; }
+    .menu-toggle { display: none; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+    .hero { min-height: 635px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr); align-items: center; gap: 48px; padding: 81px 0 72px; position: relative; }
+    .hero::before { content: ""; position: absolute; top: 74px; left: 39%; width: 480px; height: 480px; background: radial-gradient(circle, rgba(131,174,70,.105), transparent 68%); pointer-events: none; }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow { display: flex; gap: 11px; align-items: center; margin: 0 0 28px; color: var(--accent); font: 11px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--accent); }
+    h1 { max-width: 720px; margin: 0; font-size: clamp(48px, 6.6vw, 82px); line-height: .99; font-weight: 540; letter-spacing: -.075em; }
+    h1 .dim { color: #798178; }
+    .type-line { display: inline-flex; align-items: center; min-height: 1.05em; color: var(--accent); font: 500 .52em/1.1 var(--mono); letter-spacing: -.05em; vertical-align: .16em; white-space: nowrap; }
+    .cursor { width: 2px; height: .85em; margin-left: 4px; background: var(--accent); animation: blink 1s steps(2,start) infinite; }
+    @keyframes blink { to { visibility: hidden; } }
+    .intro { max-width: 510px; margin: 28px 0 0; color: #a7afa4; font-size: 16px; line-height: 1.85; }
+    .intro strong { color: #e4e9de; font-weight: 500; }
+    .hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 35px; }
+    .button { display: inline-flex; align-items: center; gap: 11px; padding: 13px 17px; border-radius: 7px; background: var(--accent); color: #17200d; font-size: 12px; font-weight: 700; transition: transform .18s, background .18s; }
+    .button:hover { transform: translateY(-2px); background: #d5ff84; }
+    .text-link { display: inline-flex; gap: 9px; align-items: center; color: #c4ccc0; font-size: 12px; }
+    .text-link:hover { color: var(--accent); }
+    .arrow { font-size: 17px; line-height: .7; }
+    .visual { min-height: 374px; position: relative; display: grid; place-items: center; }
+    .visual-glow { position: absolute; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, #445c2b28 0, #1d2b1b10 45%, transparent 72%); }
+    .orbital { width: 302px; height: 302px; position: relative; border: 1px solid #3c4839; border-radius: 50%; transform: rotate(-24deg); }
+    .orbital::before, .orbital::after { content: ""; position: absolute; border: 1px solid #364334; border-radius: 50%; }
+    .orbital::before { inset: 29px -17px; transform: rotate(59deg); }
+    .orbital::after { inset: 66px -4px; transform: rotate(-61deg); }
+    .orbit-dot { position: absolute; z-index: 2; top: 41px; right: 36px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px #e87532; }
+    .core { position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(24deg); }
+    .core svg { width: 162px; height: 162px; overflow: visible; }
+    .visual-caption { position: absolute; right: 0; bottom: 15px; color: #6f796d; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); margin: 4px 0 100px; }
+    .metric { padding: 23px 20px 24px; border-right: 1px solid var(--line); }
+    .metric:first-child { padding-left: 0; }
+    .metric:last-child { border-right: 0; }
+    .metric strong { display: block; color: var(--text); font: 22px var(--mono); letter-spacing: -.06em; }
+    .metric span { display: block; margin-top: 7px; color: #7d877a; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .section { padding: 0 0 112px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 29px; }
+    .section-kicker { margin: 0 0 11px; color: var(--accent); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+    h2 { margin: 0; font-size: clamp(30px, 4vw, 43px); font-weight: 520; letter-spacing: -.065em; }
+    .section-note { color: #7e887d; font-size: 12px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .project-card { min-height: 285px; display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(145deg, #191e19, #141814); transition: border-color .2s, transform .2s; }
+    .project-card:hover { border-color: #526148; transform: translateY(-3px); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; color: #788276; font: 10px var(--mono); }
+    .card-icon { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #333d32; border-radius: 9px; color: var(--accent); }
+    .card-icon svg { width: 17px; height: 17px; }
+    .project-card h3 { margin: 29px 0 9px; font-size: 18px; font-weight: 540; letter-spacing: -.035em; }
+    .project-card p { margin: 0; color: #919b8f; font-size: 12px; line-height: 1.7; }
+    .tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: auto; padding-top: 22px; }
+    .tag { padding: 6px 8px; border: 1px solid #303830; border-radius: 4px; color: #9fa99b; font: 9px var(--mono); }
+    .card-link { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 14px; border-top: 1px solid #2a312a; color: #cdd5c9; font-size: 11px; }
+    .card-link span:last-child { color: var(--accent); font-size: 16px; }
+    .about { display: grid; grid-template-columns: 1fr 1.15fr; gap: 70px; padding: 38px; border: 1px solid var(--line); border-radius: 12px; background: radial-gradient(ellipse at 0 0, #252d20 0, transparent 60%), #151915; }
+    .about-copy h2 { max-width: 390px; font-size: 38px; line-height: 1.12; }
+    .about-copy p { max-width: 410px; color: #9ca69a; font-size: 13px; line-height: 1.9; }
+    .about-copy .button { margin-top: 11px; }
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; align-content: center; }
+    .skill { padding: 15px 0; border-bottom: 1px solid #2c332c; }
+    .skill-head { display: flex; justify-content: space-between; color: #d9dfd5; font-size: 11px; }
+    .skill-head span:last-child { color: #71806a; font: 9px var(--mono); }
+    .skill-bar { height: 2px; margin-top: 11px; background: #313a30; }
+    .skill-bar i { display: block; height: 100%; background: var(--accent); opacity: .72; }
+    footer { padding: 29px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-copy { color: #778175; font: 10px var(--mono); }
+    .socials { display: flex; gap: 22px; }
+    .socials a { display: inline-flex; align-items: center; gap: 8px; color: #aeb7aa; font: 11px var(--mono); transition: color .2s; }
+    .socials a:hover { color: var(--accent); }
+    .socials svg { width: 15px; height: 15px; }
+    .detail-view { display: none; min-height: 73vh; padding: 83px 0 110px; }
+    .detail-view.visible { display: block; }
+    .detail-view h1 { max-width: 850px; font-size: clamp(44px, 6vw, 72px); }
+    .detail-summary { max-width: 650px; margin: 24px 0 36px; color: #a5afa2; font-size: 17px; line-height: 1.8; }
+    .detail-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 38px 0; padding: 28px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .detail-panel h3 { margin: 0 0 12px; font: 11px var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: .1em; }
+    .detail-panel p { margin: 0; color: #a1ab9e; font-size: 13px; line-height: 1.8; }
+    .back-link { display: inline-flex; gap: 9px; align-items: center; color: var(--accent); font: 11px var(--mono); }
+    .hide { display: none !important; }
+    @media (max-width: 850px) {
+      .wrap { width: min(100% - 42px, var(--max)); }
+      .hero { grid-template-columns: 1fr .7fr; gap: 18px; min-height: 570px; }
+      .orbital { width: 235px; height: 235px; }
+      .visual-glow { width: 260px; height: 260px; }
+      .core svg { width: 130px; height: 130px; }
+      .about { gap: 35px; padding: 28px; }
+    }
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 80px; }
+      .wrap { width: calc(100% - 38px); }
+      .nav { height: 66px; }
+      .nav-right { gap: 9px; }
+      .availability { font-size: 9px; }
+      .menu-toggle { display: grid; place-items: center; cursor: pointer; }
+      .menu-toggle svg { width: 18px; height: 18px; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 10px 19px 18px; border-bottom: 1px solid var(--line); background: #141814; align-items: stretch; flex-direction: column; gap: 2px; }
+      .nav-links.mobile-open { display: flex; }
+      .nav-link, .project-trigger { width: 100%; justify-content: space-between; height: 47px; padding-inline: 12px; }
+      .nav-link.active::before { margin-right: auto; margin-left: 0; order: -1; }
+      .project-menu { width: 100%; }
+      .dropdown { position: static; display: none; width: 100%; padding: 6px; margin-bottom: 5px; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+      .project-menu.open .dropdown { display: block; }
+      .project-menu:hover .dropdown { opacity: 1; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; padding: 74px 0 36px; gap: 19px; min-height: unset; }
+      .hero::before { top: 100px; left: 0; width: 330px; height: 330px; }
+      .eyebrow { margin-bottom: 24px; }
+      h1 { font-size: clamp(47px, 12.7vw, 69px); }
+      .intro { font-size: 14px; margin-top: 21px; }
+      .hero-actions { margin-top: 27px; }
+      .visual { min-height: 245px; margin-top: 8px; }
+      .orbital { width: 202px; height: 202px; }
+      .visual-glow { width: 240px; height: 240px; }
+      .core svg { width: 110px; height: 110px; }
+      .visual-caption { right: 2px; bottom: 5px; font-size: 8px; }
+      .metrics { margin: 10px 0 79px; }
+      .metric { padding: 18px 10px; }
+      .metric:first-child { padding-left: 0; }
+      .metric strong { font-size: 17px; }
+      .metric span { font-size: 8px; line-height: 1.5; }
+      .section { padding-bottom: 80px; }
+      .section-head { align-items: start; flex-direction: column; gap: 10px; }
+      .section-note { font-size: 11px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 250px; }
+      .about { grid-template-columns: 1fr; padding: 24px 20px; gap: 34px; }
+      .about-copy h2 { font-size: 34px; }
+      .skills { gap: 0 16px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .detail-view { padding: 58px 0 82px; }
+      .detail-panel { grid-template-columns: 1fr; padding: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    /* Warm, light presentation */
+    :root { color-scheme: light; --bg:#fbfaf8; --surface:#fff; --surface-2:#f5f2ee; --line:#e8e2da; --text:#24221f; --muted:#726c64; --accent:#e87532; --accent-dark:#fff0e5; }
+    body { background:var(--bg); color:var(--text); }
+    .topbar { background:rgba(251,250,248,.9); border-color:#24221f12; }
+    .brand-mark,.button { background:var(--accent); color:#fff; }
+    .nav-link,.project-trigger { color:#625c55; }
+    .nav-link:hover,.project-trigger:hover,.nav-link.active { color:#24221f; }
+    .dropdown { background:#fff; border-color:var(--line); box-shadow:0 20px 55px #4837231c; }
+    .dropdown a { color:#37332e; }
+    .dropdown a:hover { background:#fff4eb; color:#bd5420; }
+    .drop-meta,.dropdown-label,.availability,.section-note,.metric span,.visual-caption,.footer-copy { color:#827a70; }
+    .availability i,.orbit-dot { background:var(--accent); box-shadow:0 0 12px #e8753266; }
+    .hero::before { background:radial-gradient(circle,rgba(232,117,50,.10),transparent 68%); }
+    .hero h1 .dim { color:#a5a098; }
+    .intro { color:#6e6962; }
+    .intro strong,.project-card h3,.card-link { color:#302c27; }
+    .visual-glow { background:radial-gradient(circle,#e8753220 0,#f1b28b12 45%,transparent 72%); }
+    .orbital,.orbital::before,.orbital::after { border-color:#e3d6ca; }
+    .core svg circle[stroke],.core svg path[stroke="#53604e"] { stroke:#d8c7b8; }
+    .metric strong { color:#302c27; }
+    .project-card { background:linear-gradient(145deg,#fff,#f8f5f1); }
+    .project-card:hover { border-color:#e9a77f; }
+    .card-top,.project-card p,.about-copy p,.detail-panel p { color:#746d65; }
+    .card-icon { border-color:#eadfd5; }
+    .tag { border-color:#e7ded5; color:#6c645c; }
+    .card-link { border-color:#ece5de; }
+    .about { background:radial-gradient(ellipse at 0 0,#fff1e6 0,transparent 60%),#fff; }
+    .skill { border-color:#e9e2da; }
+    .skill-head { color:#36312b; }
+    .skill-head span:last-child { color:#9b745d; }
+    .skill-bar { background:#eee5dc; }
+    .skill-bar i { background:var(--accent); }
+    footer { border-color:var(--line); }
+    .socials a,.text-link { color:#675f57; }
+    .detail-panel { background:#fff; }
+    .detail-view .eyebrow,.section-kicker,.eyebrow,.back-link { color:#bd5420; }
+    @media (max-width:640px) { .nav-links { background:#fff; border-color:var(--line); } }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Andrew McKenzie home"><span class="brand-mark">AM</span><span>Andrew McKenzie<span style="color:#827a70">.actuary</span></span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link active" href="#home" data-nav="home">Home</a></li>
+        <li class="project-menu" id="projectMenu">
+          <button class="project-trigger" type="button" aria-expanded="false" aria-haspopup="true">Projects <i class="chevron"></i></button>
+          <div class="dropdown" role="menu">
+            <div class="dropdown-label">Selected work · 2022—24</div>
+            <a role="menuitem" href="#project/churn" data-project="churn"><span>Life portfolio risk</span><span class="drop-meta">01 ↗</span></a>
+            <a role="menuitem" href="#project/energy" data-project="energy"><span>Claims severity model</span><span class="drop-meta">02 ↗</span></a>
+            <a role="menuitem" href="#project/clinical" data-project="clinical"><span>Pension longevity study</span><span class="drop-meta">03 ↗</span></a>
+          </div>
+        </li>
+        <li><a class="nav-link" href="#about" data-nav="about">About</a></li>
+      </ul>
+      <div class="nav-right"><div class="availability"><i></i> OPEN TO OPPORTUNITIES</div><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    </nav>
+  </header>
+  <main>
+    <div id="homePage">
+      <section class="hero wrap" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Actuary · Brooklyn, NY</p>
+          <h1>Making the<br><span class="dim">future feel</span><br><span class="type-line"><span id="typed">clearer.</span><i class="cursor"></i></span></h1>
+          <p class="intro">Hi, I’m Andrew — an actuary who turns <strong>uncertainty into clear, practical decisions</strong>. I use data, financial modeling, and sound judgment to help people plan for what’s next.</p>
+          <div class="hero-actions"><a class="button" href="#projects">Explore my work <span class="arrow">↘</span></a><a class="text-link" href="mailto:hello@andrewmckenzie.com">Get in touch <span class="arrow">↗</span></a></div>
+        </div>
+        <div class="visual" aria-label="Abstract orbit visualization of connected data points">
+          <div class="visual-glow"></div><div class="orbital"><i class="orbit-dot"></i><div class="core"><svg viewBox="0 0 180 180" fill="none" aria-hidden="true"><circle cx="90" cy="90" r="59" stroke="#44513f" stroke-width="1"/><circle cx="90" cy="90" r="39" stroke="#35432f" stroke-width="1" stroke-dasharray="2 5"/><path d="M43 111 65 88l19 12 30-39 23 15" stroke="#e87532" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="111" r="3" fill="#e87532"/><circle cx="65" cy="88" r="3" fill="#e87532"/><circle cx="84" cy="100" r="3" fill="#e87532"/><circle cx="114" cy="61" r="3" fill="#e87532"/><circle cx="137" cy="76" r="3" fill="#e87532"/><path d="M90 15v12M90 153v12M15 90h12M153 90h12" stroke="#53604e" stroke-linecap="round"/><circle cx="90" cy="90" r="3" fill="#fff2e7"/></svg></div></div><span class="visual-caption">Preparing for what’s next — 40.7128° N</span>
+        </div>
+      </section>
+      <div class="metrics wrap" aria-label="Career highlights"><div class="metric"><strong>08<span style="color:var(--accent)">+</span></strong><span>Years managing risk</span></div><div class="metric"><strong>12</strong><span>Actuarial models built</span></div><div class="metric"><strong>3.1<span style="color:var(--accent)">B</span></strong><span>Liabilities assessed</span></div></div>
+      <section class="section wrap" id="projects">
+        <div class="section-head"><div><p class="section-kicker">A few things I’ve worked on</p><h2>Selected projects</h2></div><span class="section-note">From first question to real-world impact</span></div>
+        <div class="projects-grid">
+          <a class="project-card" href="#project/churn"><div class="card-top"><span>01 / LIFE INSURANCE</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 18V6m0 12h16M7 15l4-4 3 2 5-7"/><circle cx="19" cy="6" r="1.5"/></svg></span></div><h3>Life portfolio risk</h3><p>A mortality experience review that sharpened assumptions for a changing policyholder mix.</p><div class="tags"><span class="tag">EXPERIENCE STUDY</span><span class="tag">R</span><span class="tag">RESERVING</span></div><div class="card-link"><span>Read case study</span><span>↗</span></div></a>
+          <a class="project-card" href="#project/energy"><div class="card-top"><span>02 / PROPERTY & CASUALTY</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></svg></span></div><h3>Claims severity model</h3><p>A frequency-severity framework to support sound pricing and reserve decisions.</p><div class="tags"><span class="tag">GLM</span><span class="tag">PYTHON</span><span class="tag">PRICING</span></div><div class="card-link"><span>Read case study</span><span>↗</span></div></a>
+          <a class="project-card" href="#project/clinical"><div class="card-top"><span>03 / RETIREMENT</span><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M8 12h2l1.5-3 2 6 1.5-3H17"/></svg></span></div><h3>Pension longevity study</h3><p>A scenario-based liability review to help trustees plan for long-term obligations.</p><div class="tags"><span class="tag">PENSIONS</span><span class="tag">STOCHASTIC</span><span class="tag">IFRS 17</span></div><div class="card-link"><span>Read case study</span><span>↗</span></div></a>
+        </div>
+      </section>
+      <section class="section wrap" id="about">
+        <div class="about"><div class="about-copy"><p class="section-kicker">A little about me</p><h2>Grounded in rigor.<br>Focused on people.</h2><p>I’m an actuary who enjoys making complex financial questions easier to navigate. I partner with finance, product, and leadership teams to understand exposure, test assumptions, and make decisions with a clear view of uncertainty.</p><p>My approach: explain the drivers, show the range of outcomes, and make every recommendation practical.</p><a class="button" href="mailto:hello@andrewmckenzie.com">Let’s talk <span class="arrow">↗</span></a></div>
+          <div class="skills" aria-label="Skills"><div class="skill"><div class="skill-head"><span>Pricing & reserving</span><span>CORE PRACTICE</span></div><div class="skill-bar"><i style="width:92%"></i></div></div><div class="skill"><div class="skill-head"><span>Experience analysis</span><span>ASSUMPTIONS</span></div><div class="skill-bar"><i style="width:88%"></i></div></div><div class="skill"><div class="skill-head"><span>Financial modeling</span><span>SCENARIOS</span></div><div class="skill-bar"><i style="width:84%"></i></div></div><div class="skill"><div class="skill-head"><span>Risk communication</span><span>MAKE IT CLEAR</span></div><div class="skill-bar"><i style="width:90%"></i></div></div><div class="skill"><div class="skill-head"><span>Capital & valuation</span><span>LONG-TERM VIEW</span></div><div class="skill-bar"><i style="width:78%"></i></div></div><div class="skill"><div class="skill-head"><span>Stakeholder partnership</span><span>ALWAYS</span></div><div class="skill-bar"><i style="width:94%"></i></div></div></div>
+        </div>
+      </section>
+    </div>
+    <article class="detail-view wrap" id="detailPage" aria-live="polite"></article>
+  </main>
+  <footer><div class="footer-inner wrap"><span class="footer-copy">© <span id="year"></span> Andrew McKenzie · Made with intention.</span><div class="socials"><a href="https://www.linkedin.com/in/andrewmckenzie-actuary/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11H3.5zm5.6 0h3.3v1.5h.1a3.6 3.6 0 0 1 3.2-1.8c3.4 0 4 2.2 4 5.1V20h-3.4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V20H9.1z"/></svg>LinkedIn ↗</a><a href="https://github.com/andrewmckenzie-actuary" target="_blank" rel="noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.6-1.3-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1.8 2.1 3.9 1.5.1-.8.4-1.4.7-1.7-2.6-.3-5.3-1.3-5.3-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.3.8 1 .8 2.1V22c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/></svg>GitHub ↗</a></div></div></footer>
+  <script>
+    const projects = {
+      churn: {number:'01', category:'Life insurance', title:'Life portfolio risk', subtitle:'Keep assumptions aligned with the experience behind the book.', summary:'A mortality experience review that helped an insurer refresh pricing and valuation assumptions as its policyholder mix changed.', challenge:'The portfolio had shifted over time, while existing assumptions relied heavily on older aggregate experience and obscured differences across cohorts.', approach:'I worked with underwriting and finance to define credible experience segments, reviewed exposure and claims data, and tested assumption sensitivity across age, duration, and product groups.', impact:'The review gave stakeholders a clearer view of emerging experience and a documented basis for selecting prudent assumptions.', tags:['EXPERIENCE STUDY','R','LIFE','RESERVING'] },
+      energy: {number:'02', category:'Property & casualty', title:'Claims severity model', subtitle:'Bring risk factors into view for pricing and reserving decisions.', summary:'A frequency-severity framework designed to support a consistent, explainable view of expected claims costs.', challenge:'Pricing teams needed a stable way to understand how claim costs changed across coverage, geography, and policy characteristics.', approach:'I developed and assessed generalized linear models, checked calibration and stability, and translated the key drivers into practical review materials for pricing and reserving teams.', impact:'The framework made assumptions easier to compare, supported targeted rate review, and gave stakeholders a repeatable model governance process.', tags:['GLM','PYTHON','PRICING','RESERVING'] },
+      clinical: {number:'03', category:'Retirement', title:'Pension longevity study', subtitle:'Plan long-term obligations with a clearer view of longevity risk.', summary:'A scenario-based liability review to help trustees understand the financial effect of changing longevity assumptions.', challenge:'A single-point assumption made it difficult to communicate how longevity improvements could affect funding needs over time.', approach:'I compared experience with appropriate reference tables, tested alternative improvement scales, and summarized the effect on projected liabilities under multiple scenarios.', impact:'Trustees received a clearer range of outcomes and a transparent basis for future assumption reviews.', tags:['PENSIONS','STOCHASTIC','ASSUMPTIONS','VALUATION'] }
+    };
+    const homePage = document.getElementById('homePage');
+    const detailPage = document.getElementById('detailPage');
+    const projectMenu = document.getElementById('projectMenu');
+    const projectTrigger = document.querySelector('.project-trigger');
+    const navLinks = document.getElementById('navLinks');
+    const menuToggle = document.getElementById('menuToggle');
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const detailTemplate = p => `<a class="back-link" href="#projects"><span>←</span> ALL PROJECTS</a><p class="eyebrow" style="margin-top:36px">${p.number} / ${p.category}</p><h1>${p.title}</h1><p class="detail-summary">${p.subtitle}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="detail-panel"><div><h3>The question</h3><p>${p.challenge}</p></div><div><h3>How I approached it</h3><p>${p.approach}</p></div><div><h3>What changed</h3><p>${p.impact}</p></div><div><h3>Project overview</h3><p>${p.summary}</p></div></div><a class="back-link" href="#projects"><span>←</span> BACK TO SELECTED PROJECTS</a>`;
+    function route() {
+      const hash = location.hash || '#home';
+      const match = hash.match(/^#project\/(churn|energy|clinical)$/);
+      projectMenu.classList.remove('open');
+      projectTrigger.setAttribute('aria-expanded', 'false');
+      navLinks.classList.remove('mobile-open');
+      menuToggle.setAttribute('aria-expanded','false');
+      if (match) {
+        homePage.classList.add('hide');
+        detailPage.innerHTML = detailTemplate(projects[match[1]]);
+        detailPage.classList.add('visible');
+        window.scrollTo(0,0);
+      } else {
+        detailPage.classList.remove('visible');
+        homePage.classList.remove('hide');
+        if (hash === '#about' || hash === '#projects') setTimeout(()=>document.querySelector(hash)?.scrollIntoView({behavior:'smooth'}),0);
+        else if (hash === '#home') window.scrollTo(0,0);
+      }
+      document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active', a.dataset.nav === (hash === '#about' ? 'about' : 'home')));
+    }
+    window.addEventListener('hashchange',route);
+    projectTrigger.addEventListener('click',()=>{const open=!projectMenu.classList.contains('open'); projectMenu.classList.toggle('open',open); projectTrigger.setAttribute('aria-expanded',String(open));});
+    menuToggle.addEventListener('click',()=>{const open=!navLinks.classList.contains('mobile-open');navLinks.classList.toggle('mobile-open',open);menuToggle.setAttribute('aria-expanded',String(open));});
+    document.addEventListener('click',e=>{if(!projectMenu.contains(e.target)){projectMenu.classList.remove('open');projectTrigger.setAttribute('aria-expanded','false');}});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){projectMenu.classList.remove('open');projectTrigger.setAttribute('aria-expanded','false');navLinks.classList.remove('mobile-open');menuToggle.setAttribute('aria-expanded','false');}});
+    const phrases=['clearer.','confident.','prepared.'];let phrase=0, deleting=false, letter=5;
+    function type(){const el=document.getElementById('typed'); if(!el)return; const word=phrases[phrase]; el.textContent=word.slice(0,letter); if(!deleting&&letter<word.length){letter++;setTimeout(type,95)}else if(!deleting){deleting=true;setTimeout(type,1450)}else if(letter>0){letter--;setTimeout(type,48)}else{deleting=false;phrase=(phrase+1)%phrases.length;setTimeout(type,280)}}
+    setTimeout(type,1100); route();
+  </script>
+</body>
+</html>
