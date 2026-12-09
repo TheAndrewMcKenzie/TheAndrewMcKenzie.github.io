@@ -250,6 +250,9 @@
       .metrics .metric strong { font-size:15px; white-space:nowrap; }
       .metrics .metric span { font-size:8px; line-height:1.5; }
     }
+
+    .metrics { width:100%; max-width:none; margin-left:0; margin-right:0; padding-left:max(24px,calc((100% - var(--max))/2)); padding-right:max(24px,calc((100% - var(--max))/2)); }
+    @media (max-width:640px) { .metrics { padding-left:19px; padding-right:19px; } }
   </style>
 </head>
 <body>
