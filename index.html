@@ -242,6 +242,14 @@
     .project-cta { margin-top:22px; }
     @media (max-width:850px) { .about { grid-template-columns:180px 1fr; } .skills { grid-column:1/-1; } }
     @media (max-width:640px) { .about { grid-template-columns:1fr; } .portrait { width:min(260px,100%); margin:auto; } .skills { grid-column:auto; } .project-feature { grid-template-columns:1fr; } .project-image { height:245px; min-height:0; max-height:unset; } .project-visual { padding:16px; } .project-copy { padding:22px; } }
+
+    .metrics .metric { text-align:center; padding-inline:20px; }
+    .metrics .metric:first-child { padding-left:20px; }
+    @media (max-width:640px) {
+      .metrics .metric { padding:16px 8px; }
+      .metrics .metric strong { font-size:15px; white-space:nowrap; }
+      .metrics .metric span { font-size:8px; line-height:1.5; }
+    }
   </style>
 </head>
 <body>
